@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unlock Download</title>
+
+  <style>
+    body{
+      margin:0;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background:#121212;
+      font-family:Arial;
+      color:white;
+    }
+
+    .container{
+      background:#1e1e1e;
+      padding:30px;
+      border-radius:15px;
+      width:360px;
+      text-align:center;
+      box-shadow:0 0 20px rgba(0,0,0,0.5);
+    }
+
+    h1{
+      margin-bottom:25px;
+    }
+
+    button,a{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:10px;
+      font-size:16px;
+      cursor:pointer;
+      margin-top:15px;
+      text-decoration:none;
+      display:block;
+      box-sizing:border-box;
+      transition:0.2s;
+      position:relative;
+    }
+
+    .subscribe{
+      background:#ff0000;
+      color:white;
+    }
+
+    .like{
+      background:#2196f3;
+      color:white;
+    }
+
+    .download{
+      background:#00c853;
+      color:white;
+    }
+
+    .locked{
+      background:gray;
+      pointer-events:none;
+      opacity:0.5;
+    }
+
+    button:hover,a:hover{
+      opacity:0.9;
+    }
+
+    .done{
+      background:#00c853 !important;
+    }
+
+    .check{
+      position:absolute;
+      right:15px;
+      font-weight:bold;
+      display:none;
+    }
+
+    .show{
+      display:inline;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>Unlock Download</h1>
+
+  <button id="subBtn" class="subscribe" onclick="subscribeChannel()">
+    Subscribe Channel
+    <span id="subCheck" class="check">✔</span>
+  </button>
+
+  <button id="likeBtn" class="like" onclick="likeVideo()">
+    Like Video
+    <span id="likeCheck" class="check">✔</span>
+  </button>
+
+  <a id="downloadBtn"
+     class="download locked"
+     href="dupe.rar"
+     download>
+     Download File
+  </a>
+
+</div>
+
+<script>
+
+  let subscribed = false;
+  let liked = false;
+
+  function subscribeChannel(){
+
+    window.open(
+      "https://www.youtube.com/@WOLVESnhisocute",
+      "_blank"
+    );
+
+    subscribed = true;
+
+    document.getElementById("subBtn").classList.add("done");
+    document.getElementById("subCheck").classList.add("show");
+
+    unlockDownload();
+  }
+
+  function likeVideo(){
+
+    window.open(
+      "https://www.youtube.com/watch?v=YMJ0SpdWeNU",
+      "_blank"
+    );
+
+    liked = true;
+
+    document.getElementById("likeBtn").classList.add("done");
+    document.getElementById("likeCheck").classList.add("show");
+
+    unlockDownload();
+  }
+
+  function unlockDownload(){
+
+    if(subscribed && liked){
+
+      const btn = document.getElementById("downloadBtn");
+
+      btn.classList.remove("locked");
+    }
+  }
+
+</script>
+
+</body>
+</html>
